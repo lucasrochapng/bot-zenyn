@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101522">
+  <title>BOT Zenyn</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">K</div>
+        <div><strong>BOT Zenyn</strong><small>Central de eventos</small></div>
+      </div>
+      <div class="server-card">
+        <span class="eyebrow">SERVIDOR MONITORADO</span>
+        <strong>South America · Emerald</strong>
+        <span class="server-status"><i></i> Fonte de eventos configurada</span>
+      </div>
+      <nav>
+        <a class="nav-link active" href="#overview" data-view="overview"><span>◫</span> Visão geral</a>
+        <a class="nav-link" href="#events" data-view="events"><span>◷</span> Eventos</a>
+        <a class="nav-link" href="#settings" data-view="settings"><span>⚙</span> Configurações</a>
+        <a class="nav-link" href="#connection" data-view="connection"><span>⌁</span> Conexão do bot</a>
+      </nav>
+      <div class="sidebar-footer">
+        <span class="pulse"></span>
+        <div><strong id="connection-label">Modo demonstração</strong><small id="connection-sub">Conecte seu bot para sincronizar</small></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">PAINEL DE CONTROLE</div>
+          <h1 id="page-title">Visão geral</h1>
+        </div>
+        <div class="top-actions">
+          <span class="region-pill">🌎 South America Emerald</span>
+          <button class="button button-quiet" id="refresh-btn">↻ Atualizar</button>
+        </div>
+      </header>
+
+      <section class="view active" id="view-overview">
+        <div class="welcome">
+          <div><div class="eyebrow">SEU SERVIDOR, SUAS REGRAS</div><h2>Não perca nenhum evento.</h2><p>Escolha o que merece um aviso, quando avisar e em qual canal publicar.</p></div>
+          <div class="welcome-icon">⏱</div>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><span>Eventos disponíveis</span><strong id="stat-events">—</strong><small>Encontrados na fonte do Kakele</small></article>
+          <article class="stat-card"><span>Notificações ativas</span><strong id="stat-active">0</strong><small>Eventos habilitados neste painel</small></article>
+          <article class="stat-card"><span>Antecedências</span><strong id="stat-lead">3</strong><small>Alertas selecionados</small></article>
+        </div>
+        <div class="section-heading"><div><h3>Próximos eventos</h3><p>Prévia dos eventos recebidos pela integração.</p></div><button class="text-button" data-goto="events">Gerenciar eventos →</button></div>
+        <div class="event-list" id="upcoming-list"><div class="empty-state">Carregando eventos…</div></div>
+        <div class="notice"><span>ⓘ</span><div><strong>Como funciona</strong><p>O site é apenas o painel. O bot hospedado por você consulta os eventos e envia os avisos. Mantenha o bot online para que os alertas sejam disparados.</p></div></div>
+      </section>
+
+      <section class="view" id="view-events">
+        <div class="section-heading"><div><h3>Eventos monitorados</h3><p>Ative somente os eventos para os quais deseja enviar avisos.</p></div><div class="inline-actions"><button class="button button-quiet" id="enable-all">Ativar todos</button><button class="button button-quiet" id="disable-all">Desativar todos</button></div></div>
+        <div class="toolbar"><input id="event-search" type="search" placeholder="Buscar evento…"><span id="event-count" class="muted">— eventos</span></div>
+        <div id="events-list" class="event-list"><div class="empty-state">Carregando eventos…</div></div>
+      </section>
+
+      <section class="view" id="view-settings">
+        <div class="section-heading"><div><h3>Regras de notificação</h3><p>Defina antecedências, canal e conteúdo das mensagens.</p></div></div>
+        <div class="settings-grid">
+          <article class="panel">
+            <h4>Quando avisar?</h4><p class="panel-help">Você pode selecionar mais de uma antecedência.</p>
+            <div class="choice-grid" id="lead-choices">
+              <label class="choice"><input type="checkbox" value="5"><span><b>5 min</b><small>Último aviso</small></span></label>
+              <label class="choice"><input type="checkbox" value="10"><span><b>10 min</b><small>Preparação</small></span></label>
+              <label class="choice"><input type="checkbox" value="15"><span><b>15 min</b><small>Lembrete</small></span></label>
+              <label class="choice"><input type="checkbox" value="30"><span><b>30 min</b><small>Antecedência</small></span></label>
+              <label class="choice"><input type="checkbox" value="60"><span><b>1 hora</b><small>Planejamento</small></span></label>
+              <label class="choice"><input type="checkbox" value="120"><span><b>2 horas</b><small>Bem antecipado</small></span></label>
+            </div>
+          </article>
+          <article class="panel">
+            <h4>Onde avisar?</h4><p class="panel-help">Escolha o canal do Discord onde os alertas serão enviados.</p>
+            <label class="field-label" for="channel-select">Canal de notificações</label>
+            <select id="channel-select"><option value="">Conecte o bot para carregar os canais</option></select>
+            <div class="field-note" id="channel-note">Os canais serão carregados quando a API do bot estiver conectada.</div>
+            <label class="toggle-row"><span><b>Mencionar @everyone</b><small>Inclui a menção em cada alerta.</small></span><input id="everyone-toggle" type="checkbox" checked><i></i></label>
+          </article>
+          <article class="panel panel-wide">
+            <h4>Mensagem do Discord</h4><p class="panel-help">Personalize o texto. As variáveis serão substituídas pelo bot.</p>
+            <label class="field-label" for="message-template">Modelo da mensagem</label>
+            <textarea id="message-template" rows="4"></textarea>
+            <div class="variables"><span>{everyone}</span><span>{event_name}</span><span>{minutes}</span><span>{start_time}</span></div>
+            <div class="preview-box"><span class="eyebrow">PRÉVIA</span><p id="message-preview"></p></div>
+          </article>
+        </div>
+        <div class="save-bar"><span id="save-status">Suas alterações ainda não foram salvas.</span><button class="button button-primary" id="save-btn">Salvar configurações</button></div>
+      </section>
+
+      <section class="view" id="view-connection">
+        <div class="section-heading"><div><h3>Conexão com o bot</h3><p>Informe o endereço público da API do bot que você hospedará separadamente.</p></div></div>
+        <div class="connection-layout">
+          <article class="panel">
+            <h4>Endereço da API</h4>
+            <p class="panel-help">Exemplo: https://meu-bot.exemplo.com</p>
+            <label class="field-label" for="api-url">URL base</label><input id="api-url" type="url" placeholder="https://seu-bot.exemplo.com">
+            <label class="field-label" for="api-key">Chave de administração</label><input id="api-key" type="password" placeholder="Chave criada no servidor do bot">
+            <div class="field-note">A chave é usada pelo painel para autorizar alterações. Nunca coloque o token do bot Discord aqui.</div>
+            <div class="inline-actions connection-buttons"><button class="button button-primary" id="connect-btn">Testar conexão</button><button class="button button-quiet" id="disconnect-btn">Desconectar</button></div>
+            <div id="connection-result" class="result-message" role="status"></div>
+          </article>
+          <article class="panel">
+            <h4>O que precisa estar online?</h4>
+            <ul class="check-list"><li>Bot Discord com acesso ao servidor.</li><li>API HTTP do bot com autenticação.</li><li>Agendador que consulta os eventos periodicamente.</li><li>Armazenamento para as configurações e alertas já enviados.</li></ul>
+            <div class="warning-note">O GitHub Pages não executa o bot. Ele hospeda somente este painel estático.</div>
+          </article>
+        </div>
+      </section>
+
+      <footer>BOT ZENYN <span>•</span> Painel independente da comunidade</footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
