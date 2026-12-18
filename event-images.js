@@ -9,7 +9,7 @@ window.EVENT_IMAGES = {
   "2": "satan.jpg",
   "4": "rei_gelado.jpg",
   "5": "clas.jpg",
-  "9": "clas.jpg",
+  "9": "drakkmar.jpg",
   "10": "falha.jpg",
   "11": "dourado.jpg",
   "12": "cartomante.jpg",
