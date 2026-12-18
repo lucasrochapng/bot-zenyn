@@ -60,3 +60,22 @@ Isso evita depender de CORS no navegador e mantém a lógica de agendamento no s
 ## Próxima etapa
 
 Implementar o backend do bot com os quatro endpoints acima, o agendador de alertas, persistência de configurações e controle de duplicidade. O painel está preparado para conversar com esse contrato de API.
+
+## Ícones PNG personalizados dos eventos
+
+1. Coloque os arquivos PNG em `assets/events/`.
+2. Abra `event-images.js` e associe o ID do evento ao nome do arquivo, por exemplo:
+
+   ```js
+   window.EVENT_IMAGES = {
+     "ID_DO_EVENTO": "nome-do-arquivo.png",
+   };
+   ```
+
+3. Envie a pasta `assets/` e o arquivo `event-images.js` junto com os demais arquivos para o GitHub.
+
+A associação é feita pelo **ID do evento**, não pelo nome exibido. Para trocar uma arte depois, basta substituir o PNG mantendo o mesmo nome. Se não houver imagem cadastrada (ou se o arquivo não for encontrado), o painel mostra o símbolo padrão.
+
+## Ordenação da lista
+
+Os eventos com horário futuro aparecem primeiro, do mais próximo para o mais distante. Eventos sem horário ou com horário já atingido ficam no final da lista.

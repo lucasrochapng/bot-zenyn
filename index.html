@@ -46,7 +46,9 @@
       <section class="view active" id="view-overview">
         <div class="welcome">
           <div><div class="eyebrow">SEU SERVIDOR, SUAS REGRAS</div><h2>Não perca nenhum evento.</h2><p>Escolha o que merece um aviso, quando avisar e em qual canal publicar.</p></div>
-          <div class="welcome-icon">⏱</div>
+          <div class="welcome-icon">
+            <img src="assets/cronometro.png" alt="cronometro" style="width: 100px;">
+          </div>
         </div>
         <div class="stats-grid">
           <article class="stat-card"><span>Eventos disponíveis</span><strong id="stat-events">—</strong><small>Encontrados na fonte do Kakele</small></article>
@@ -55,7 +57,7 @@
         </div>
         <div class="section-heading"><div><h3>Próximos eventos</h3><p>Prévia dos eventos recebidos pela integração.</p></div><button class="text-button" data-goto="events">Gerenciar eventos →</button></div>
         <div class="event-list" id="upcoming-list"><div class="empty-state">Carregando eventos…</div></div>
-        <div class="notice"><span>ⓘ</span><div><strong>Como funciona</strong><p>O site é apenas o painel. O bot hospedado por você consulta os eventos e envia os avisos. Mantenha o bot online para que os alertas sejam disparados.</p></div></div>
+        <div class="notice"><span>‼️</span><div><strong>Como funciona</strong><p>O site é apenas o painel. O bot hospedado por você consulta os eventos e envia os avisos. Mantenha o bot online para que os alertas sejam disparados.</p></div></div>
       </section>
 
       <section class="view" id="view-events">
@@ -120,6 +122,7 @@
     </main>
   </div>
   <div class="toast" id="toast" role="status"></div>
+  <script src="event-images.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
